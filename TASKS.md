@@ -1,0 +1,25 @@
+# Twiggy Genie — Task Checklist
+
+- [x] **Phase 1**: Workspace inspection, dataset extraction, README & schema audit, injection audit (`docs/dataset_findings.md`)
+- [x] **Phase 2**: Monorepo structure, environment templates, architecture & DB schema design
+- [x] **Phase 3**: Auth (JWT + bcrypt), `POST /api/eval/token`, idempotent seeding, full Commerce REST API
+- [x] **Phase 4**: Central `GuardrailService`, dietary/allergen/budget/injection safety, confirmation ID lifecycle, price-drift check, >₹2,000 double-confirm
+- [x] **Phase 5**: Official Python MCP SDK (`FastMCP`, Streamable HTTP at `/mcp`) with exact 8 tools + live MCP client tests
+- [x] **Phase 6**: LangGraph AI agent wired to real MCP server via `langchain-mcp-adapters`, Gemini → Groq → OpenRouter fallback, same-turn preview gate, no-retry after mutation
+- [x] **Phase 7**: Next.js 15.5.31 App Router frontend (design system, 3-column AI workspace, 18 compiled routes, responsive mobile UI 320px–1440px)
+- [x] **Phase 8**: Wired frontend, backend REST API, SSE streaming agent, and smart cart synchronization
+- [x] **Phase 9**: Collapsible tool execution traces, live SSE order tracking simulator with bounded reconnect & upfront authz, preference memory UI
+- [x] **Phase 10**: Strict evaluation framework (`evals/run_evals.py`) across all 40 intents:
+  - Live LLM (`evals/live_report.md`): **33/40 (82.5%)**, 0 diet / 0 allergen / 0 spice / 0 ETA violations, 0 fallbacks
+  - Deterministic (`evals/deterministic_report.md`): **35/40 (87.5%)**, 0 safety violations, >₹2,000 double-confirm 3/3 PASS
+- [x] **Phase 11**: Bonus features (Voice STT/TTS, Hinglish verified live, Group Ordering hardened, Contextual recommendations)
+- [x] **Phase 12**: Independent final audit:
+  - Neon PostgreSQL 18.7 deep audit: **13/13 PASS** (TLS, Alembic `66ad943c3f36`, 120/3,000 exact parity)
+  - Adversarial & edge-case suite: **63/63 PASS**
+  - Backend pytest smoke suite: **8/8 PASS**
+  - Frontend `typecheck` & `next build`: **18/18 routes PASS**
+  - Chrome 5-viewport audit (1440/1280/768/390/320px): **12/12 checks, 0 overflow, 0 console/page errors**
+  - Secret scan: **0 hits**
+- [x] **Phase 13**: `README.md`, `ARCHITECTURE.md`, `INTERVIEW_PREPARATION.md`, `REQUIREMENTS_TRACEABILITY.md`, `FINAL_AUDIT_REPORT.md`, `FINAL_REVERIFICATION_REPORT.md`, deployment configs (`render.yaml` monorepo + dynamic `$PORT` fixed, `Procfile`, `vercel.json`)
+- [x] **Phase 13B (Final Reverification — 2026-12-27)**: Fixed 5 real bugs (`render.yaml` monorepo dataset path, dynamic `$PORT` `MCP_SERVER_URL`, bare `\bno\b` cancel regex, redundant `preview_order` reset on `AWAITING_SECOND_CONFIRM`, `/api/chat/stream` SSE error guard); verified `63/63` adversarial suite, `15/15` new simulated judge MCP tasks, `8/8` pytest, `14/14` SM, `35/40` deterministic eval, `3/3` live LLM tool probes, frontend `typecheck`/`lint`/`build` (`18/18` routes)
+- [ ] **Phase 14 (User action)**: Actual production deployment (Render + Vercel), live URL + Neon smoke test, remote HTTPS `/mcp` verification, and public GitHub push (explicitly deferred per user instruction)

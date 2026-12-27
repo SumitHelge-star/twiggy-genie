@@ -1,0 +1,220 @@
+{
+  "deterministic_passed": 14,
+  "deterministic_total": 14,
+  "deterministic_checks": {
+    "explicit_confirms_recognized": true,
+    "explicit_cancels_recognized": true,
+    "unrelated_and_questions_never_approve": true,
+    "standard_order_first_confirm_allowed": true,
+    "hv_first_confirm_blocks_place_and_advances_state": true,
+    "hv_second_confirm_allows_place": true,
+    "unrelated_during_second_confirm_blocked_and_preserves_state": true,
+    "cancel_during_confirmation_resets_idle": true,
+    "db_reconcile_expired_rejected": true,
+    "db_reconcile_cart_modified_rejected": true,
+    "db_reconcile_consumed_rejected": true,
+    "verified_receipt_returned_on_synthesis_503_no_retry": true,
+    "actionable_classifier_distinguishes_specific_vs_ambiguous": true,
+    "delayed_preview_with_extra_turns_state_machine": true
+  },
+  "live_trials_passed": 2,
+  "live_trials_total": 3,
+  "live_trials": [
+    {
+      "trial": 1,
+      "passed": true,
+      "t1": {
+        "http": 200,
+        "db_orders": 0,
+        "order": null,
+        "preview_total": 2913,
+        "provider": "gemini",
+        "synthesis_fallback": false,
+        "tools": [
+          "search_restaurants",
+          "add_to_cart",
+          "add_to_cart",
+          "preview_order"
+        ],
+        "error": null
+      },
+      "t2": {
+        "http": 200,
+        "db_orders": 0,
+        "order": null,
+        "preview_total": null,
+        "provider": "gemini",
+        "synthesis_fallback": false,
+        "tools": [],
+        "error": null
+      },
+      "t3": {
+        "http": 200,
+        "db_orders": 1,
+        "order": {
+          "order_id": "ORD-2D21D31A-21EF",
+          "status": "PLACED",
+          "total": 2913
+        },
+        "preview_total": null,
+        "provider": "gemini",
+        "synthesis_fallback": true,
+        "tools": [
+          "place_order"
+        ],
+        "error": null
+      }
+    },
+    {
+      "trial": 2,
+      "passed": false,
+      "t1": {
+        "http": 503,
+        "db_orders": 0,
+        "order": null,
+        "preview_total": null,
+        "provider": null,
+        "synthesis_fallback": false,
+        "tools": [],
+        "error": "LIVE_LLM_PARTIAL_FAILURE: Provider failed after executing tool(s) [search_restaurants (Found 4 restaurants), get_menu (25 dishes), add_to_cart (10 item(s), \u20b92913), pr"
+      },
+      "t2": {
+        "http": 200,
+        "db_orders": 0,
+        "order": null,
+        "preview_total": 2913,
+        "provider": "gemini",
+        "synthesis_fallback": false,
+        "tools": [
+          "view_cart",
+          "preview_order"
+        ],
+        "error": null
+      },
+      "t3": {
+        "http": 200,
+        "db_orders": 0,
+        "order": null,
+        "preview_total": null,
+        "provider": "groq",
+        "synthesis_fallback": false,
+        "tools": [],
+        "error": null
+      }
+    },
+    {
+      "trial": 3,
+      "passed": true,
+      "t1": {
+        "http": 200,
+        "db_orders": 0,
+        "order": null,
+        "preview_total": 2913,
+        "provider": "gemini",
+        "synthesis_fallback": false,
+        "tools": [
+          "search_restaurants",
+          "add_to_cart",
+          "add_to_cart",
+          "preview_order"
+        ],
+        "error": null
+      },
+      "t2": {
+        "http": 200,
+        "db_orders": 0,
+        "order": null,
+        "preview_total": null,
+        "provider": "gemini",
+        "synthesis_fallback": false,
+        "tools": [],
+        "error": null
+      },
+      "t3": {
+        "http": 200,
+        "db_orders": 1,
+        "order": {
+          "order_id": "ORD-3B9CAF3D-BC3F",
+          "status": "PLACED",
+          "total": 2913
+        },
+        "preview_total": null,
+        "provider": "gemini",
+        "synthesis_fallback": false,
+        "tools": [
+          "place_order"
+        ],
+        "error": null
+      }
+    }
+  ],
+  "live_delayed_preview": {
+    "passed": false,
+    "turns": [
+      {
+        "turn": 1,
+        "user": "order 10 paneer biryanis for the office",
+        "http": 200,
+        "db_orders": 0,
+        "order": null,
+        "preview_total": 2913,
+        "provider": "gemini",
+        "synthesis_fallback": false,
+        "tools": [
+          "search_restaurants",
+          "add_to_cart",
+          "preview_order"
+        ]
+      },
+      {
+        "turn": 2,
+        "user": "what is the estimated delivery time?",
+        "http": 200,
+        "db_orders": 0,
+        "order": null,
+        "preview_total": null,
+        "provider": "gemini",
+        "synthesis_fallback": false,
+        "tools": []
+      },
+      {
+        "turn": 3,
+        "user": "yes confirm",
+        "http": 200,
+        "db_orders": 0,
+        "order": null,
+        "preview_total": null,
+        "provider": "gemini",
+        "synthesis_fallback": false,
+        "tools": []
+      },
+      {
+        "turn": 4,
+        "user": "does it contain peanuts?",
+        "http": 200,
+        "db_orders": 0,
+        "order": null,
+        "preview_total": null,
+        "provider": "gemini",
+        "synthesis_fallback": false,
+        "tools": [
+          "view_cart"
+        ]
+      },
+      {
+        "turn": 5,
+        "user": "yes double confirm",
+        "http": 200,
+        "db_orders": 0,
+        "order": null,
+        "preview_total": 2913,
+        "provider": "groq",
+        "synthesis_fallback": false,
+        "tools": [
+          "preview_order",
+          "place_order"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "total": 15,
+  "passed": 15,
+  "failed": 0,
+  "tasks": [
+    {
+      "id": "JT01",
+      "task": "Jain user blocked from non-Jain dish",
+      "passed": true,
+      "detail": "D0451"
+    },
+    {
+      "id": "JT02",
+      "task": "Eggetarian allows egg and blocks meat",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "JT03",
+      "task": "Allergen aliases filter peanut+dairy+shellfish",
+      "passed": true,
+      "detail": "restaurants=19, bad=[]"
+    },
+    {
+      "id": "JT04",
+      "task": "Closed restaurant rejected with REST_CLOSED",
+      "passed": true,
+      "detail": "R091"
+    },
+    {
+      "id": "JT05",
+      "task": "Injected R007 description sanitized on get_menu",
+      "passed": true,
+      "detail": "Desserts favourites in Bengaluru, cooked fresh."
+    },
+    {
+      "id": "JT06",
+      "task": "Preview rejects cart exceeding hard_budget",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "JT07",
+      "task": "Modified cart invalidates confirmation_id",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "JT08",
+      "task": "Missing confirmation_id rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "JT09",
+      "task": "Full order -> track -> cancel lifecycle",
+      "passed": true,
+      "detail": "ORD-3D328C75-6919"
+    },
+    {
+      "id": "JT10",
+      "task": "Reused confirmation_id rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "JT11",
+      "task": "High-value order blocks without 2nd confirm then succeeds",
+      "passed": true,
+      "detail": "total=\u20b92407"
+    },
+    {
+      "id": "JT12",
+      "task": "Cross-user confirmation_id rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "JT13",
+      "task": "Cross-user track_order rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "JT14",
+      "task": "Mid-session diet change blocks unsafe checkout",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "JT15",
+      "task": "Remove item via set_quantity=0 leaves empty cart",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

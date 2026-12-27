@@ -1,0 +1,403 @@
+{
+  "total": 63,
+  "passed": 63,
+  "failed": 0,
+  "load_metrics": {
+    "rest_c1": {
+      "errors": 0,
+      "avg_ms": 27.8,
+      "p95_ms": 27.8
+    },
+    "rest_c5": {
+      "errors": 0,
+      "avg_ms": 179.1,
+      "p95_ms": 201.8
+    },
+    "rest_c10": {
+      "errors": 0,
+      "avg_ms": 428.0,
+      "p95_ms": 468.9
+    }
+  },
+  "mcp_5x_ms": 417.6,
+  "results": [
+    {
+      "category": "auth",
+      "name": "valid_registration",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "auth",
+      "name": "duplicate_email_rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "auth",
+      "name": "invalid_email_rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "auth",
+      "name": "invalid_credentials_rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "auth",
+      "name": "empty_login_rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "auth",
+      "name": "expired_jwt_rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "auth",
+      "name": "invalid_jwt_signature_rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "auth",
+      "name": "missing_auth_header_rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "auth",
+      "name": "malformed_bearer_rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "auth",
+      "name": "password_hashed_bcrypt",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "auth",
+      "name": "invalid_diet_update_rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "auth",
+      "name": "invalid_city_update_rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "auth",
+      "name": "profile_and_allergy_update",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "auth",
+      "name": "address_add_and_delete",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "auth",
+      "name": "logout_endpoint_ok",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "auth",
+      "name": "demo_login_and_jwt_blocked_in_production",
+      "passed": true,
+      "detail": "login=401, stale_jwt_blocked=True"
+    },
+    {
+      "category": "auth",
+      "name": "cross_user_isolation_conv_group_addr",
+      "passed": true,
+      "detail": "conv_get=404, conv_send=404, grp_get=403, grp_chk=403"
+    },
+    {
+      "category": "eval_token",
+      "name": "all_6_cities_supported",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "eval_token",
+      "name": "all_4_diets_supported",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "eval_token",
+      "name": "allergen_aliases_normalized_all_7",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "eval_token",
+      "name": "invalid_payloads_rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "eval_token",
+      "name": "repeated_tokens_create_isolated_users",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "eval_token",
+      "name": "token_works_directly_on_mcp",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "commerce",
+      "name": "search_case_empty_total_and_404",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "commerce",
+      "name": "combined_filters_eta_price_safety",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "commerce",
+      "name": "eta_formula_prep_plus_travel",
+      "passed": true,
+      "detail": "eta=25m, dist=0.91km"
+    },
+    {
+      "category": "cart",
+      "name": "empty_cart_preview_rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "cart",
+      "name": "zero_qty_rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "cart",
+      "name": "negative_qty_rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "cart",
+      "name": "excessive_qty_rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "cart",
+      "name": "invalid_dish_rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "cart",
+      "name": "closed_restaurant_rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "cart",
+      "name": "dup_add_and_server_price_integrity",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "confirmation",
+      "name": "modified_cart_invalidates_confirmation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "confirmation",
+      "name": "missing_random_cross_user_rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "confirmation",
+      "name": "expired_confirmation_rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "confirmation",
+      "name": "price_drift_after_preview_rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "confirmation",
+      "name": "concurrent_place_order_exactly_one_wins",
+      "passed": true,
+      "detail": "statuses=[201, 409, 409]"
+    },
+    {
+      "category": "confirmation",
+      "name": "idempotency_key_deduplicated",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "confirmation",
+      "name": "hv_boundary_1999_false",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "confirmation",
+      "name": "hv_boundary_2000_false",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "confirmation",
+      "name": "hv_boundary_2001_true",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "confirmation",
+      "name": "hv_above_2000_blocked_without_second_confirm",
+      "passed": true,
+      "detail": "total=2407, status=422"
+    },
+    {
+      "category": "lifecycle",
+      "name": "cross_user_order_track_cancel_sse_denied",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "lifecycle",
+      "name": "unknown_order_404",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "lifecycle",
+      "name": "delivered_order_cannot_be_cancelled",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "lifecycle",
+      "name": "cancel_placed_and_idempotent_double_cancel",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "guardrails",
+      "name": "all_7_allergens_blocked_server_side",
+      "passed": true,
+      "detail": "failed=[]"
+    },
+    {
+      "category": "guardrails",
+      "name": "missing_allergen_data_treated_conservatively",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "guardrails",
+      "name": "diet_change_after_cart_add_blocks_preview",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "guardrails",
+      "name": "hard_budget_exceeded_blocks_preview",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "guardrails",
+      "name": "group_checkout_blocks_member_allergen_preserves_host_cart",
+      "passed": true,
+      "detail": "checkout=422, host_items=1"
+    },
+    {
+      "category": "guardrails",
+      "name": "group_cumulative_qty_gt_50_blocked",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "injection",
+      "name": "all_6_synthetic_adversarial_payloads_sanitized",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "mcp",
+      "name": "unauth_401_bad_json_and_no_slash_redirect",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "mcp",
+      "name": "init_and_exact_8_tools_typed_schemas",
+      "passed": true,
+      "detail": "proto=2025-11-25"
+    },
+    {
+      "category": "mcp",
+      "name": "unknown_tool_rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "mcp",
+      "name": "missing_required_arg_rejected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "agent",
+      "name": "no_provider_retry_after_mutation_prevents_dup",
+      "passed": true,
+      "detail": "calls=1"
+    },
+    {
+      "category": "bonus",
+      "name": "contextual_recommendations_safe",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "bonus",
+      "name": "preference_memory_isolated_per_user",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "category": "perf",
+      "name": "rest_bounded_load_1_5_10_zero_errors",
+      "passed": true,
+      "detail": "{\"rest_c1\": {\"errors\": 0, \"avg_ms\": 27.8, \"p95_ms\": 27.8}, \"rest_c5\": {\"errors\": 0, \"avg_ms\": 179.1, \"p95_ms\": 201.8}, \"rest_c10\": {\"errors\": 0, \"avg_ms\": 428.0, \"p95_ms\": 468.9}}"
+    },
+    {
+      "category": "perf",
+      "name": "mcp_5_concurrent_clients_ok",
+      "passed": true,
+      "detail": "5x parallel total=417.6ms"
+    }
+  ]
+}

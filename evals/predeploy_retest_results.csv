@@ -1,0 +1,6 @@
+id,city,diet,allergens,text,passed,checks,failure_reasons,diet_violations,allergen_violations,budget_violations,spice_violations,eta_violations,tool_calls,tool_failures,provider,model,fallback_used,input_tokens,output_tokens,total_tokens,estimated_cost_usd,latency_ms,reply_excerpt
+4,Delhi,veg,,something nice,True,"{""non_empty_reply"": true, ""live_llm_used"": true, ""asks_clarifying_question"": true}",,0,0,0,0,0,0,0,gemini,gemini-3.5-flash-lite,False,3072,63,3135,0.0,9805.3,"Namaste Eval! What are you in the mood for today? Let me know your preferred cuisine (like North Indian, Chinese, South Indian, Biryani, Street Food, Healthy, or Desserts), spice l"
+7,Bengaluru,veg,dairy,a vegetarian dinner without dairy under 350,True,"{""non_empty_reply"": true, ""live_llm_used"": true, ""has_recommendations"": true, ""diet_ok"": true, ""no_allergen"": true, ""max_total"": true}",,0,0,0,0,0,1,0,gemini,gemini-3.5-flash-lite,False,9595,306,9901,0.0,8411.9,"Yahan kuch great vegetarian, dairy-free options hain under ₹350 in Bengaluru:
+
+1. **Sweet Corner 85** (South Indian • ~25 min ETA)
+   - **Masala Dosa (Large)** – ₹272 (Rating: 4.8)"

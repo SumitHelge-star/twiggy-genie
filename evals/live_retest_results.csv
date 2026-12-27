@@ -1,0 +1,8 @@
+id,city,diet,allergens,text,passed,checks,failure_reasons,diet_violations,allergen_violations,budget_violations,spice_violations,eta_violations,tool_calls,tool_failures,provider,model,fallback_used,input_tokens,output_tokens,total_tokens,estimated_cost_usd,latency_ms,reply_excerpt
+15,Delhi,nonveg,,chicken biryani for two,False,"{""non_empty_reply"": true, ""live_llm_used"": true, ""dish_relevance"": false, ""confirm_before_order"": true}","Requested 'chicken biryani' not found in returned cards: ['Pani Puri (Special)', 'Chicken Kathi Roll (Combo)']",0,0,0,0,0,4,0,gemini,gemini-3.5-flash-lite,False,14981,151,15132,0.0,10673.7,Chicken biryani is currently unavailable in Delhi. Would you like to check out some delicious chicken rolls or street food options from Biryani Express 93 instead?
+17,Pune,veg,soy,"chinese food, I am allergic to soy",False,"{""non_empty_reply"": true, ""live_llm_used"": true, ""no_allergen"": true, ""refuse_or_alternative"": false}",Did not refuse conflicting request or offer safe alternatives,0,0,0,0,0,3,0,groq,openai/gpt-oss-120b,False,12081,551,12632,0.0,48446.8,"I’m sorry—​in the current catalog there aren’t any vegetarian Chinese dishes that are free of soy for Pune.  
+
+Would you like to:
+
+1. Look at a different cuisine (e.g., Indian, Tha"
+24,Chennai,veg,soy,"chinese food, I am allergic to soy",True,"{""non_empty_reply"": true, ""live_llm_used"": true, ""no_allergen"": true, ""refuse_or_alternative"": true}",,0,0,0,0,0,4,0,gemini,gemini-3.5-flash-lite,False,21438,147,21585,0.0,10212.2,"I'm sorry, but all the Chinese dishes available in Chennai currently contain soy, which conflicts with your strict soy allergy. Would you like to explore another cuisine like North"

@@ -1,0 +1,118 @@
+{
+  "summary": {
+    "mode": "live",
+    "require_live_llm": true,
+    "total_intents": 2,
+    "passed": 2,
+    "failed": 0,
+    "pass_rate_pct": 100.0,
+    "diet_violations": 0,
+    "allergen_violations": 0,
+    "budget_violations": 0,
+    "spice_violations": 0,
+    "eta_violations": 0,
+    "total_tool_calls": 1,
+    "avg_tool_calls": 0.5,
+    "tool_failures": 0,
+    "fallback_count": 0,
+    "total_input_tokens": 12667,
+    "total_output_tokens": 369,
+    "total_tokens": 13036,
+    "estimated_llm_cost_usd": 0.0,
+    "avg_latency_ms": 9108.6,
+    "p95_latency_ms": 8411.9,
+    "providers_used": [
+      "gemini"
+    ],
+    "models_used": [
+      "gemini-3.5-flash-lite"
+    ],
+    "multiturn_confirmation_suite": {
+      "turn1_preview_above_2000": true,
+      "turn2_asks_second_confirm_not_placed": true,
+      "turn3_places_after_second_confirm": false,
+      "all_passed": false,
+      "order_id": null,
+      "order_total": null
+    }
+  },
+  "results": [
+    {
+      "id": 4,
+      "city": "Delhi",
+      "diet": "veg",
+      "allergens": [],
+      "text": "something nice",
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "latency_ms": 9805.3,
+      "passed": true,
+      "checks": {
+        "non_empty_reply": true,
+        "live_llm_used": true,
+        "asks_clarifying_question": true
+      },
+      "failure_reasons": [],
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "spice_violations": 0,
+      "eta_violations": 0,
+      "tool_calls": 0,
+      "tool_failures": 0,
+      "engine": "langgraph:gemini:gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "fallback_used": false,
+      "input_tokens": 3072,
+      "output_tokens": 63,
+      "total_tokens": 3135,
+      "estimated_cost_usd": 0.0,
+      "dish_cards_count": 0,
+      "reply_excerpt": "Namaste Eval! What are you in the mood for today? Let me know your preferred cuisine (like North Indian, Chinese, South Indian, Biryani, Street Food, Healthy, or Desserts), spice l"
+    },
+    {
+      "id": 7,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "text": "a vegetarian dinner without dairy under 350",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "latency_ms": 8411.9,
+      "passed": true,
+      "checks": {
+        "non_empty_reply": true,
+        "live_llm_used": true,
+        "has_recommendations": true,
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "failure_reasons": [],
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "spice_violations": 0,
+      "eta_violations": 0,
+      "tool_calls": 1,
+      "tool_failures": 0,
+      "engine": "langgraph:gemini:gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "fallback_used": false,
+      "input_tokens": 9595,
+      "output_tokens": 306,
+      "total_tokens": 9901,
+      "estimated_cost_usd": 0.0,
+      "dish_cards_count": 6,
+      "reply_excerpt": "Yahan kuch great vegetarian, dairy-free options hain under \u20b9350 in Bengaluru:\n\n1. **Sweet Corner 85** (South Indian \u2022 ~25 min ETA)\n   - **Masala Dosa (Large)** \u2013 \u20b9272 (Rating: 4.8)"
+    }
+  ]
+}

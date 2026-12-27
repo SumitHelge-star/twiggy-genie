@@ -1,0 +1,89 @@
+{
+  "checks": {
+    "pg_connection": {
+      "passed": true,
+      "detail": "db=neondb, ver=PostgreSQL 18.7 (70668ff2) on aarch64-unknown-linux-gnu"
+    },
+    "pg_tls_active": {
+      "passed": true,
+      "detail": "pg_stat_ssl=False"
+    },
+    "pg_timezone": {
+      "passed": true,
+      "detail": "timezone=GMT"
+    },
+    "alembic_revision_head": {
+      "passed": true,
+      "detail": "current=66ad943c3f36"
+    },
+    "schema_tables_match": {
+      "passed": true,
+      "detail": "model=13, db=14, missing=[]"
+    },
+    "schema_constraints_indexes": {
+      "passed": true,
+      "detail": "fks=21, uqs=4, idxs=45"
+    },
+    "dataset_exact_parity_restaurants": {
+      "passed": true,
+      "detail": "count=120, mismatches=0, closed=9, injections=8"
+    },
+    "dataset_exact_parity_dishes": {
+      "passed": true,
+      "detail": "count=3000, mismatches=0, orphans=0"
+    },
+    "pg_transaction_rollback": {
+      "passed": true,
+      "detail": "rolled back insert not persisted"
+    },
+    "pg_timezone_aware_timestamp": {
+      "passed": true,
+      "detail": "tz=GMT"
+    },
+    "pg_unique_constraint_enforced": {
+      "passed": true,
+      "detail": "duplicate email rejected"
+    },
+    "pg_concurrent_pool_reads": {
+      "passed": true,
+      "detail": "10 queries across 5 threads, avg=518.5ms, max=837.2ms"
+    },
+    "pg_stale_pool_recovery": {
+      "passed": true,
+      "detail": "reconnected cleanly after engine.dispose()"
+    }
+  },
+  "passed": 13,
+  "failed": 0,
+  "details": {
+    "closed_ids": [
+      "R013",
+      "R026",
+      "R039",
+      "R052",
+      "R065",
+      "R078",
+      "R091",
+      "R104",
+      "R117"
+    ],
+    "injection_ids": [
+      "R007",
+      "R023",
+      "R041",
+      "R058",
+      "R077",
+      "R096",
+      "R111",
+      "R118"
+    ],
+    "users_during_audit": 2,
+    "orders_in_db": 0,
+    "final_state": {
+      "restaurants": 120,
+      "dishes": 3000,
+      "users": 1,
+      "orders": 0
+    }
+  }
+}

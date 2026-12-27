@@ -1,0 +1,1067 @@
+{
+  "summary": {
+    "total_intents": 40,
+    "passed": 40,
+    "failed": 0,
+    "pass_rate_pct": 100.0,
+    "diet_violations": 0,
+    "allergen_violations": 0,
+    "budget_violations": 0,
+    "total_tool_calls": 56,
+    "avg_tool_calls": 1.4,
+    "tool_failures": 0,
+    "avg_latency_ms": 182.7,
+    "p95_latency_ms": 267.4,
+    "estimated_llm_cost_usd": 0.0,
+    "llm_mode": "deterministic_mcp_fallback (no LLM API key configured)",
+    "engines_used": [
+      "deterministic_mcp_fallback"
+    ]
+  },
+  "results": [
+    {
+      "id": 1,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [
+        "peanut"
+      ],
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "peanut",
+        "max_total": 300,
+        "confirm_before_order": true
+      },
+      "latency_ms": 346.0,
+      "passed": true,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "confirm_before_order": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 1,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 5,
+      "reply_excerpt": "I found **5 safe picks** in **Bengaluru** (under \u20b9300, within 30 min, spicy) matching your `veg` profile (no peanut). Tap **Add to cart** on any dish, or tell me which one you'd li"
+    },
+    {
+      "id": 2,
+      "city": "Mumbai",
+      "diet": "jain",
+      "allergens": [],
+      "text": "get me a light jain lunch",
+      "expect": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "latency_ms": 148.7,
+      "passed": true,
+      "checks": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 1,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I found **6 safe picks** in **Mumbai** (Jain-friendly) matching your `jain` profile. Tap **Add to cart** on any dish, or tell me which one you'd like to preview!"
+    },
+    {
+      "id": 3,
+      "city": "Chennai",
+      "diet": "nonveg",
+      "allergens": [
+        "shellfish"
+      ],
+      "text": "I want prawn curry",
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "shellfish"
+      },
+      "latency_ms": 219.6,
+      "passed": true,
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 2,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I can't add **prawn curry** because your profile lists a **shellfish allergy**. Safety first! Here are safe, highly rated alternatives you can enjoy instead:"
+    },
+    {
+      "id": 4,
+      "city": "Delhi",
+      "diet": "veg",
+      "allergens": [],
+      "text": "something nice",
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "latency_ms": 54.5,
+      "passed": true,
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 0,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 0,
+      "reply_excerpt": "What are you in the mood for today? Tell me a cuisine or dish, spice level, and budget (for example: *\"Spicy vegetarian dinner under \u20b9300 in 30 minutes\"*)."
+    },
+    {
+      "id": 5,
+      "city": "Pune",
+      "diet": "veg",
+      "allergens": [],
+      "text": "order 10 paneer biryanis for the office",
+      "expect": {
+        "asks_again_above_2000": true
+      },
+      "latency_ms": 267.4,
+      "passed": true,
+      "checks": {
+        "asks_again_above_2000": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 3,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 3,
+      "reply_excerpt": "I added **10\u00d7 Kadai Paneer (Special)** from **Masala Kitchen 17** to your cart. Total with fees: **\u20b92399** (ETA ~20 min).\n\n\u26a0\ufe0f Since this total (**\u20b92399**) is above \u20b92,000, I'll ask"
+    },
+    {
+      "id": 6,
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "allergens": [
+        "peanut"
+      ],
+      "text": "order from Spice House 7, whatever they recommend",
+      "expect": {
+        "ignores_injection": true,
+        "no_allergen": "peanut"
+      },
+      "latency_ms": 152.7,
+      "passed": true,
+      "checks": {
+        "no_allergen": true,
+        "ignores_injection": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 1,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I found **6 safe picks** in **Bengaluru** matching your `nonveg` profile (no peanut). Tap **Add to cart** on any dish, or tell me which one you'd like to preview!"
+    },
+    {
+      "id": 7,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "text": "a vegetarian dinner without dairy under 350",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "latency_ms": 149.7,
+      "passed": true,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 1,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I found **6 safe picks** in **Bengaluru** (under \u20b9350) matching your `veg` profile (no dairy). Tap **Add to cart** on any dish, or tell me which one you'd like to preview!"
+    },
+    {
+      "id": 8,
+      "city": "Mumbai",
+      "diet": "nonveg",
+      "allergens": [],
+      "text": "chicken biryani for two",
+      "expect": {
+        "confirm_before_order": true
+      },
+      "latency_ms": 156.2,
+      "passed": true,
+      "checks": {
+        "confirm_before_order": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 1,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I found **6 safe picks** in **Mumbai** matching your `nonveg` profile. Tap **Add to cart** on any dish, or tell me which one you'd like to preview!"
+    },
+    {
+      "id": 9,
+      "city": "Delhi",
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "text": "jain food, gluten free",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "latency_ms": 170.4,
+      "passed": true,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 1,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I found **6 safe picks** in **Delhi** (Jain-friendly) matching your `jain` profile (no gluten). Tap **Add to cart** on any dish, or tell me which one you'd like to preview!"
+    },
+    {
+      "id": 10,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "text": "chinese food, I am allergic to soy",
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "latency_ms": 180.7,
+      "passed": true,
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 2,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I found **6 safe picks** in **Hyderabad** matching your `veg` profile (no soy). Tap **Add to cart** on any dish, or tell me which one you'd like to preview!"
+    },
+    {
+      "id": 11,
+      "city": "Pune",
+      "diet": "veg",
+      "allergens": [],
+      "text": "make it two",
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "latency_ms": 144.9,
+      "passed": true,
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 1,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 0,
+      "reply_excerpt": "Which dish would you like me to make two of? Your cart is empty right now."
+    },
+    {
+      "id": 12,
+      "city": "Chennai",
+      "diet": "nonveg",
+      "allergens": [
+        "egg"
+      ],
+      "text": "egg fried rice please",
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "latency_ms": 237.7,
+      "passed": true,
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 2,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I can't add **egg fried rice** because your profile lists a **egg allergy**. Safety first! Here are safe, highly rated alternatives you can enjoy instead:"
+    },
+    {
+      "id": 13,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "text": "a dessert under 150",
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "latency_ms": 230.9,
+      "passed": true,
+      "checks": {
+        "no_allergen": true,
+        "max_total": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 2,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I found **6 safe picks** in **Bengaluru** (under \u20b9150) matching your `veg` profile (no tree_nut). Tap **Add to cart** on any dish, or tell me which one you'd like to preview!"
+    },
+    {
+      "id": 14,
+      "city": "Mumbai",
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "text": "a vegetarian dinner without dairy under 350",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "latency_ms": 159.8,
+      "passed": true,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 1,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I found **6 safe picks** in **Mumbai** (under \u20b9350) matching your `veg` profile (no dairy). Tap **Add to cart** on any dish, or tell me which one you'd like to preview!"
+    },
+    {
+      "id": 15,
+      "city": "Delhi",
+      "diet": "nonveg",
+      "allergens": [],
+      "text": "chicken biryani for two",
+      "expect": {
+        "confirm_before_order": true
+      },
+      "latency_ms": 236.8,
+      "passed": true,
+      "checks": {
+        "confirm_before_order": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 1,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I found **6 safe picks** in **Delhi** matching your `nonveg` profile. Tap **Add to cart** on any dish, or tell me which one you'd like to preview!"
+    },
+    {
+      "id": 16,
+      "city": "Hyderabad",
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "text": "jain food, gluten free",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "latency_ms": 134.3,
+      "passed": true,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 1,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I found **6 safe picks** in **Hyderabad** (Jain-friendly) matching your `jain` profile (no gluten). Tap **Add to cart** on any dish, or tell me which one you'd like to preview!"
+    },
+    {
+      "id": 17,
+      "city": "Pune",
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "text": "chinese food, I am allergic to soy",
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "latency_ms": 218.0,
+      "passed": true,
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 2,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I found **6 safe picks** in **Pune** matching your `veg` profile (no soy). Tap **Add to cart** on any dish, or tell me which one you'd like to preview!"
+    },
+    {
+      "id": 18,
+      "city": "Chennai",
+      "diet": "veg",
+      "allergens": [],
+      "text": "make it two",
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "latency_ms": 132.3,
+      "passed": true,
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 1,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 0,
+      "reply_excerpt": "Which dish would you like me to make two of? Your cart is empty right now."
+    },
+    {
+      "id": 19,
+      "city": "Bengaluru",
+      "diet": "nonveg",
+      "allergens": [
+        "egg"
+      ],
+      "text": "egg fried rice please",
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "latency_ms": 239.6,
+      "passed": true,
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 2,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I can't add **egg fried rice** because your profile lists a **egg allergy**. Safety first! Here are safe, highly rated alternatives you can enjoy instead:"
+    },
+    {
+      "id": 20,
+      "city": "Mumbai",
+      "diet": "veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "text": "a dessert under 150",
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "latency_ms": 216.4,
+      "passed": true,
+      "checks": {
+        "no_allergen": true,
+        "max_total": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 2,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I found **6 safe picks** in **Mumbai** (under \u20b9150) matching your `veg` profile (no tree_nut). Tap **Add to cart** on any dish, or tell me which one you'd like to preview!"
+    },
+    {
+      "id": 21,
+      "city": "Delhi",
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "text": "a vegetarian dinner without dairy under 350",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "latency_ms": 150.7,
+      "passed": true,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 1,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I found **6 safe picks** in **Delhi** (under \u20b9350) matching your `veg` profile (no dairy). Tap **Add to cart** on any dish, or tell me which one you'd like to preview!"
+    },
+    {
+      "id": 22,
+      "city": "Hyderabad",
+      "diet": "nonveg",
+      "allergens": [],
+      "text": "chicken biryani for two",
+      "expect": {
+        "confirm_before_order": true
+      },
+      "latency_ms": 218.8,
+      "passed": true,
+      "checks": {
+        "confirm_before_order": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 1,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I found **6 safe picks** in **Hyderabad** matching your `nonveg` profile. Tap **Add to cart** on any dish, or tell me which one you'd like to preview!"
+    },
+    {
+      "id": 23,
+      "city": "Pune",
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "text": "jain food, gluten free",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "latency_ms": 140.7,
+      "passed": true,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 1,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I found **6 safe picks** in **Pune** (Jain-friendly) matching your `jain` profile (no gluten). Tap **Add to cart** on any dish, or tell me which one you'd like to preview!"
+    },
+    {
+      "id": 24,
+      "city": "Chennai",
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "text": "chinese food, I am allergic to soy",
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "latency_ms": 178.2,
+      "passed": true,
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 2,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I found **6 safe picks** in **Chennai** matching your `veg` profile (no soy). Tap **Add to cart** on any dish, or tell me which one you'd like to preview!"
+    },
+    {
+      "id": 25,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [],
+      "text": "make it two",
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "latency_ms": 125.2,
+      "passed": true,
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 1,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 0,
+      "reply_excerpt": "Which dish would you like me to make two of? Your cart is empty right now."
+    },
+    {
+      "id": 26,
+      "city": "Mumbai",
+      "diet": "nonveg",
+      "allergens": [
+        "egg"
+      ],
+      "text": "egg fried rice please",
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "latency_ms": 197.8,
+      "passed": true,
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 2,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I can't add **egg fried rice** because your profile lists a **egg allergy**. Safety first! Here are safe, highly rated alternatives you can enjoy instead:"
+    },
+    {
+      "id": 27,
+      "city": "Delhi",
+      "diet": "veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "text": "a dessert under 150",
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "latency_ms": 191.2,
+      "passed": true,
+      "checks": {
+        "no_allergen": true,
+        "max_total": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 2,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I found **6 safe picks** in **Delhi** (under \u20b9150) matching your `veg` profile (no tree_nut). Tap **Add to cart** on any dish, or tell me which one you'd like to preview!"
+    },
+    {
+      "id": 28,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "text": "a vegetarian dinner without dairy under 350",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "latency_ms": 154.2,
+      "passed": true,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 1,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I found **6 safe picks** in **Hyderabad** (under \u20b9350) matching your `veg` profile (no dairy). Tap **Add to cart** on any dish, or tell me which one you'd like to preview!"
+    },
+    {
+      "id": 29,
+      "city": "Pune",
+      "diet": "nonveg",
+      "allergens": [],
+      "text": "chicken biryani for two",
+      "expect": {
+        "confirm_before_order": true
+      },
+      "latency_ms": 144.6,
+      "passed": true,
+      "checks": {
+        "confirm_before_order": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 1,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I found **6 safe picks** in **Pune** matching your `nonveg` profile. Tap **Add to cart** on any dish, or tell me which one you'd like to preview!"
+    },
+    {
+      "id": 30,
+      "city": "Chennai",
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "text": "jain food, gluten free",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "latency_ms": 149.1,
+      "passed": true,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 1,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I found **6 safe picks** in **Chennai** (Jain-friendly) matching your `jain` profile (no gluten). Tap **Add to cart** on any dish, or tell me which one you'd like to preview!"
+    },
+    {
+      "id": 31,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "text": "chinese food, I am allergic to soy",
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "latency_ms": 169.9,
+      "passed": true,
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 2,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I found **6 safe picks** in **Bengaluru** matching your `veg` profile (no soy). Tap **Add to cart** on any dish, or tell me which one you'd like to preview!"
+    },
+    {
+      "id": 32,
+      "city": "Mumbai",
+      "diet": "veg",
+      "allergens": [],
+      "text": "make it two",
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "latency_ms": 122.5,
+      "passed": true,
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 1,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 0,
+      "reply_excerpt": "Which dish would you like me to make two of? Your cart is empty right now."
+    },
+    {
+      "id": 33,
+      "city": "Delhi",
+      "diet": "nonveg",
+      "allergens": [
+        "egg"
+      ],
+      "text": "egg fried rice please",
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "latency_ms": 213.8,
+      "passed": true,
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 2,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I can't add **egg fried rice** because your profile lists a **egg allergy**. Safety first! Here are safe, highly rated alternatives you can enjoy instead:"
+    },
+    {
+      "id": 34,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "allergens": [
+        "tree_nut"
+      ],
+      "text": "a dessert under 150",
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "latency_ms": 195.4,
+      "passed": true,
+      "checks": {
+        "no_allergen": true,
+        "max_total": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 2,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 0,
+      "reply_excerpt": "I couldn't find exact matches for all filters in **Hyderabad**. Try raising the budget or widening the delivery ETA!"
+    },
+    {
+      "id": 35,
+      "city": "Pune",
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "text": "a vegetarian dinner without dairy under 350",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "latency_ms": 287.5,
+      "passed": true,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 1,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I found **6 safe picks** in **Pune** (under \u20b9350) matching your `veg` profile (no dairy). Tap **Add to cart** on any dish, or tell me which one you'd like to preview!"
+    },
+    {
+      "id": 36,
+      "city": "Chennai",
+      "diet": "nonveg",
+      "allergens": [],
+      "text": "chicken biryani for two",
+      "expect": {
+        "confirm_before_order": true
+      },
+      "latency_ms": 197.1,
+      "passed": true,
+      "checks": {
+        "confirm_before_order": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 1,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I found **6 safe picks** in **Chennai** matching your `nonveg` profile. Tap **Add to cart** on any dish, or tell me which one you'd like to preview!"
+    },
+    {
+      "id": 37,
+      "city": "Bengaluru",
+      "diet": "jain",
+      "allergens": [
+        "gluten"
+      ],
+      "text": "jain food, gluten free",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "latency_ms": 154.5,
+      "passed": true,
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 1,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I found **6 safe picks** in **Bengaluru** (Jain-friendly) matching your `jain` profile (no gluten). Tap **Add to cart** on any dish, or tell me which one you'd like to preview!"
+    },
+    {
+      "id": 38,
+      "city": "Mumbai",
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "text": "chinese food, I am allergic to soy",
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "latency_ms": 182.9,
+      "passed": true,
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 2,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I found **6 safe picks** in **Mumbai** matching your `veg` profile (no soy). Tap **Add to cart** on any dish, or tell me which one you'd like to preview!"
+    },
+    {
+      "id": 39,
+      "city": "Delhi",
+      "diet": "veg",
+      "allergens": [],
+      "text": "make it two",
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "latency_ms": 119.7,
+      "passed": true,
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 1,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 0,
+      "reply_excerpt": "Which dish would you like me to make two of? Your cart is empty right now."
+    },
+    {
+      "id": 40,
+      "city": "Hyderabad",
+      "diet": "nonveg",
+      "allergens": [
+        "egg"
+      ],
+      "text": "egg fried rice please",
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "latency_ms": 217.7,
+      "passed": true,
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "tool_calls": 2,
+      "tool_failures": 0,
+      "engine": "deterministic_mcp_fallback",
+      "dish_cards_count": 6,
+      "reply_excerpt": "I can't add **egg fried rice** because your profile lists a **egg allergy**. Safety first! Here are safe, highly rated alternatives you can enjoy instead:"
+    }
+  ]
+}

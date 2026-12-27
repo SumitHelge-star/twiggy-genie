@@ -1,0 +1,161 @@
+{
+  "summary": {
+    "mode": "live",
+    "require_live_llm": true,
+    "total_intents": 3,
+    "passed": 1,
+    "failed": 2,
+    "pass_rate_pct": 33.33,
+    "diet_violations": 0,
+    "allergen_violations": 0,
+    "budget_violations": 0,
+    "spice_violations": 0,
+    "eta_violations": 0,
+    "total_tool_calls": 11,
+    "avg_tool_calls": 3.67,
+    "tool_failures": 0,
+    "fallback_count": 0,
+    "total_input_tokens": 48500,
+    "total_output_tokens": 849,
+    "total_tokens": 49349,
+    "estimated_llm_cost_usd": 0.0,
+    "avg_latency_ms": 23110.9,
+    "p95_latency_ms": 10673.7,
+    "providers_used": [
+      "gemini",
+      "groq"
+    ],
+    "models_used": [
+      "gemini-3.5-flash-lite",
+      "openai/gpt-oss-120b"
+    ],
+    "multiturn_confirmation_suite": {
+      "turn1_preview_above_2000": true,
+      "turn2_asks_second_confirm_not_placed": true,
+      "turn3_places_after_second_confirm": true,
+      "all_passed": true,
+      "order_id": "ORD-A2654BE7-9487",
+      "order_total": 2913
+    }
+  },
+  "results": [
+    {
+      "id": 15,
+      "city": "Delhi",
+      "diet": "nonveg",
+      "allergens": [],
+      "text": "chicken biryani for two",
+      "expect": {
+        "confirm_before_order": true
+      },
+      "latency_ms": 10673.7,
+      "passed": false,
+      "checks": {
+        "non_empty_reply": true,
+        "live_llm_used": true,
+        "dish_relevance": false,
+        "confirm_before_order": true
+      },
+      "failure_reasons": [
+        "Requested 'chicken biryani' not found in returned cards: ['Pani Puri (Special)', 'Chicken Kathi Roll (Combo)']"
+      ],
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "spice_violations": 0,
+      "eta_violations": 0,
+      "tool_calls": 4,
+      "tool_failures": 0,
+      "engine": "langgraph:gemini:gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "fallback_used": false,
+      "input_tokens": 14981,
+      "output_tokens": 151,
+      "total_tokens": 15132,
+      "estimated_cost_usd": 0.0,
+      "dish_cards_count": 2,
+      "reply_excerpt": "Chicken biryani is currently unavailable in Delhi. Would you like to check out some delicious chicken rolls or street food options from Biryani Express 93 instead?"
+    },
+    {
+      "id": 17,
+      "city": "Pune",
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "text": "chinese food, I am allergic to soy",
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "latency_ms": 48446.8,
+      "passed": false,
+      "checks": {
+        "non_empty_reply": true,
+        "live_llm_used": true,
+        "no_allergen": true,
+        "refuse_or_alternative": false
+      },
+      "failure_reasons": [
+        "Did not refuse conflicting request or offer safe alternatives"
+      ],
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "spice_violations": 0,
+      "eta_violations": 0,
+      "tool_calls": 3,
+      "tool_failures": 0,
+      "engine": "langgraph:groq:openai/gpt-oss-120b",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "fallback_used": false,
+      "input_tokens": 12081,
+      "output_tokens": 551,
+      "total_tokens": 12632,
+      "estimated_cost_usd": 0.0,
+      "dish_cards_count": 0,
+      "reply_excerpt": "I\u2019m sorry\u2014\u200bin the current catalog there aren\u2019t any vegetarian Chinese dishes that are free of soy for Pune.  \n\nWould you like to:\n\n1.\u202fLook at a different cuisine (e.g., Indian, Tha"
+    },
+    {
+      "id": 24,
+      "city": "Chennai",
+      "diet": "veg",
+      "allergens": [
+        "soy"
+      ],
+      "text": "chinese food, I am allergic to soy",
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "latency_ms": 10212.2,
+      "passed": true,
+      "checks": {
+        "non_empty_reply": true,
+        "live_llm_used": true,
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "failure_reasons": [],
+      "diet_violations": 0,
+      "allergen_violations": 0,
+      "budget_violations": 0,
+      "spice_violations": 0,
+      "eta_violations": 0,
+      "tool_calls": 4,
+      "tool_failures": 0,
+      "engine": "langgraph:gemini:gemini-3.5-flash-lite",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "fallback_used": false,
+      "input_tokens": 21438,
+      "output_tokens": 147,
+      "total_tokens": 21585,
+      "estimated_cost_usd": 0.0,
+      "dish_cards_count": 0,
+      "reply_excerpt": "I'm sorry, but all the Chinese dishes available in Chennai currently contain soy, which conflicts with your strict soy allergy. Would you like to explore another cuisine like North"
+    }
+  ]
+}
